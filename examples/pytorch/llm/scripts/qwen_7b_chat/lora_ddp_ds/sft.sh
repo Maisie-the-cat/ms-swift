@@ -1,5 +1,5 @@
 # Experimental environment: 2 * A10
-# 2 * 18GB GPU memory
+# 2 * 18GB GPU memory (not use flash_attn)
 nproc_per_node=2
 
 PYTHONPATH=../../.. \
@@ -38,4 +38,4 @@ torchrun \
     --hub_model_id qwen-7b-chat-lora \
     --hub_private_repo true \
     --hub_token 'your-sdk-token' \
-    --deepspeed_config_path ds_config/zero2.json \
+    --deepspeed_config_path 'ds_config/zero2.json' \
