@@ -3,7 +3,7 @@ CUDA_VISIBLE_DEVICES=0 \
 python src/llm_infer.py \
     --model_type baichuan2-7b \
     --sft_type lora \
-    --template_type default \
+    --template_type default-generation \
     --dtype bf16 \
     --ckpt_dir "output/baichuan2-7b/vx_xxx/checkpoint-xxx" \
     --eval_human false \
