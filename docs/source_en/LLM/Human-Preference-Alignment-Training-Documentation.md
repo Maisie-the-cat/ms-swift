@@ -9,7 +9,6 @@ This document provides training scripts for various human preference alignment a
 - [CPO](#cpo)
 - [ORPO](#orpo)
 - [SimPO](#simpo)
-- [Custom Data](#custom-data)
 
 ## Environment Setup
 ```bash
