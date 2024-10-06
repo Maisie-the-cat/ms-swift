@@ -1,2 +1,2 @@
-from .base import TEMPLATE_MAPPING, StopWords, Template, get_template
-from .template import TemplateType
+# Copyright (c) Alibaba, Inc. and its affiliates.
+from .constant import TemplateType
