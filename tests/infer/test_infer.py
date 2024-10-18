@@ -1,6 +1,9 @@
-from swift.llm import get_template, InferRequest, RequestConfig, InferStats
 from typing import Literal
+
 import torch
+
+from swift.llm import InferRequest, InferStats, RequestConfig, get_template
+
 
 def _prepare(infer_backend: Literal['vllm', 'pt', 'lmdeploy']):
     if infer_backend == 'lmdeploy':
@@ -13,12 +16,16 @@ def _prepare(infer_backend: Literal['vllm', 'pt', 'lmdeploy']):
         from swift.llm import VllmEngine
         engine = VllmEngine('qwen/Qwen2-7B-Instruct')
     template = get_template(engine.chat_template, engine.tokenizer)
-
+    n_samples = 100 if infer_backend in {'vllm', 'lmdeploy'} else 10
     infer_requests = [
-        # InferRequest([{'role': 'user', 'content': '晚上睡不着觉怎么办'}]) for i in range(1)
-        InferRequest([{'role': 'user', 'content': 'hello! who are you'}]) for i in range(1)
+        # InferRequest([{'role': 'user', 'content': '晚上睡不着觉怎么办'}]) for i in range(100)
+        InferRequest([{
+            'role': 'user',
+            'content': 'hello! who are you'
+        }]) for i in range(n_samples)
     ]
     return engine, template, infer_requests
+
 
 def test_infer(engine, template, infer_requests):
     request_config = RequestConfig(temperature=0)
@@ -33,7 +40,7 @@ def test_infer(engine, template, infer_requests):
 
 def test_stream(engine, template, infer_requests):
     infer_stats = InferStats()
-    request_config = RequestConfig(temperature=0, stream=True, logprobs=True, top_logprobs=2)
+    request_config = RequestConfig(temperature=0, stream=True)
 
     gen = engine.infer(template, infer_requests, request_config=request_config, metrics=[infer_stats])
 
@@ -45,7 +52,6 @@ def test_stream(engine, template, infer_requests):
 
     print(infer_stats.compute())
 
-
     gen = engine.infer(template, infer_requests, request_config=request_config, use_tqdm=True, metrics=[infer_stats])
 
     for response_list in gen:
@@ -53,7 +59,8 @@ def test_stream(engine, template, infer_requests):
 
     print(infer_stats.compute())
 
+
 if __name__ == '__main__':
-    engine, template, infer_requests = _prepare(infer_backend='vllm')
-    # test_infer(engine, template, infer_requests)
+    engine, template, infer_requests = _prepare(infer_backend='lmdeploy')
+    test_infer(engine, template, infer_requests)
     test_stream(engine, template, infer_requests)
