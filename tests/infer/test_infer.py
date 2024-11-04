@@ -33,7 +33,7 @@ def test_infer(engine, template, infer_requests):
     request_config = RequestConfig(temperature=0)
     infer_stats = InferStats()
 
-    response_list = engine.infer(template, infer_requests, request_config=request_config, metrics=[infer_stats])
+    response_list = engine.infer(infer_requests, template=template, request_config=request_config, metrics=[infer_stats])
 
     for response in response_list[:2]:
         print(response.choices[0].message.content)
@@ -55,7 +55,8 @@ def test_stream(engine, template, infer_requests):
     print()
     print(infer_stats.compute())
 
-    gen = engine.infer(template, infer_requests, request_config=request_config, use_tqdm=True, metrics=[infer_stats])
+    gen = engine.infer(
+        infer_requests, template=template, request_config=request_config, use_tqdm=True, metrics=[infer_stats])
 
     for response_list in gen:
         pass
@@ -64,6 +65,6 @@ def test_stream(engine, template, infer_requests):
 
 
 if __name__ == '__main__':
-    engine, template, infer_requests = _prepare(infer_backend='pt')
+    engine, template, infer_requests = _prepare(infer_backend='vllm')
     # test_infer(engine, template, infer_requests)
     test_stream(engine, template, infer_requests)
