@@ -8,12 +8,14 @@ kwargs = {
 
 
 def test_llm():
-    from swift.llm import sft_main, SftArguments
+    from swift.llm import sft_main, SftArguments, infer_main, InferArguments
     sft_main(
         SftArguments(
             model='qwen/Qwen2-7B-Instruct',
-            dataset=['AI-ModelScope/alpaca-gpt4-data-zh#1000', 'AI-ModelScope/alpaca-gpt4-data-en#200'],
+            dataset=['AI-ModelScope/alpaca-gpt4-data-zh#100', 'AI-ModelScope/alpaca-gpt4-data-en#100'],
             **kwargs))
+    last_model_checkpoint = result['last_model_checkpoint']
+    infer_main(InferArguments(ckpt_dir=last_model_checkpoint, load_dataset_config=True, merge_lora=True))
 
 
 def test_mllm():
@@ -28,5 +30,5 @@ def test_mllm():
 
 
 if __name__ == '__main__':
-    # test_llm()
-    test_mllm()
+    test_llm()
+    # test_mllm()
