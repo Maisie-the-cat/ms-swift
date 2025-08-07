@@ -1,6 +1,5 @@
 # 10.5GiB
 CUDA_VISIBLE_DEVICES=0 \
-MAX_PIXELS=1003520 \
 swift sft \
     --model OpenBMB/MiniCPM-V-4 \
     --dataset 'AI-ModelScope/LaTeX_OCR:human_handwrite#20000' \
